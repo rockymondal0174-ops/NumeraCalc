@@ -36,22 +36,3 @@ jobs:
           name: NumeraCalc-Debug-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-
-      - name: Build Signed Release APK (when keystore secrets are configured)
-        if: ${{ secrets.NUMERA_KEYSTORE_BASE64 != '' }}
-        env:
-          NUMERA_KEYSTORE_BASE64: ${{ secrets.NUMERA_KEYSTORE_BASE64 }}
-          NUMERA_STORE_PASSWORD: ${{ secrets.NUMERA_STORE_PASSWORD }}
-          NUMERA_KEY_ALIAS: ${{ secrets.NUMERA_KEY_ALIAS }}
-          NUMERA_KEY_PASSWORD: ${{ secrets.NUMERA_KEY_PASSWORD }}
-        run: |
-          echo "$NUMERA_KEYSTORE_BASE64" | base64 --decode > numera-release.jks
-          export NUMERA_STORE_FILE="numera-release.jks"
-          gradle assembleRelease --no-daemon
-
-      - name: Upload Signed Release APK Artifact
-        if: ${{ secrets.NUMERA_KEYSTORE_BASE64 != '' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: NumeraCalc-Release-APK
-          path: app/build/outputs/apk/release/app-release.apk
