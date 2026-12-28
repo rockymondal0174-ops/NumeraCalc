@@ -98,7 +98,7 @@ object BigMath {
 
     fun powInt(base: BigDecimal, exp: Int, mc: MathContext = WORK_MC): BigDecimal {
         if (exp == 0) return BigDecimal.ONE
-        if (exp < 0) return BigDecimal.ONE.divide(powInt(base, -exp, mc), mc)
+        if (exp < 0) return try { checkRange(BigDecimal.ONE.divide(powInt(base, -exp, mc), mc)) } catch (_: ArithmeticException) { if (base.abs() >= BigDecimal.ONE) BigDecimal.ZERO else throw ArithmeticException("Overflow Error") }
         var result = BigDecimal.ONE
         var b = base
         var e = exp
