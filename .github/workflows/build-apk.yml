@@ -27,12 +27,35 @@ jobs:
       - name: Run Automated Math QA Tests
         run: gradle testDebugUnitTest --no-daemon
 
-      - name: Build Installable Debug APK
+      - name: Build Debug APK
         run: gradle assembleDebug --no-daemon
 
-      - name: Upload Debug APK Artifact
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: NumeraCalc-Debug-APK
           path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+
+      - name: Build Signed Release APK and AAB
+        env:
+          NUMERA_KEYSTORE_BASE64: ${{ secrets.NUMERA_KEYSTORE_BASE64 }}
+          NUMERA_STORE_PASSWORD: ${{ secrets.NUMERA_STORE_PASSWORD }}
+          NUMERA_KEY_ALIAS: ${{ secrets.NUMERA_KEY_ALIAS }}
+          NUMERA_KEY_PASSWORD: ${{ secrets.NUMERA_KEY_PASSWORD }}
+        run: |
+          if [ -n "$NUMERA_KEYSTORE_BASE64" ]; then
+            echo "$NUMERA_KEYSTORE_BASE64" | base64 --decode > numera-release.jks
+            export NUMERA_STORE_FILE="numera-release.jks"
+            gradle assembleRelease bundleRelease --no-daemon
+          else
+            echo "Release secrets not configured; skipping release build."
+          fi
+
+      - name: Upload Signed Release APK and AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: NumeraCalc-Signed-Release
+          path: |
+            app/build/outputs/apk/release/app-release.apk
+            app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: warn
