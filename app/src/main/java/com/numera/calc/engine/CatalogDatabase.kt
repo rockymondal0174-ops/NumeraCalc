@@ -202,9 +202,9 @@ object CatalogDatabase {
             desc: String,
             token: String? = null,
             mode: CalcMode? = null,
-            numVal: String? = null
+            numericValue: String? = null
         ) {
-            list.add(CatalogEntry("CAT_${seq++}", title, symbol, cat, desc, token, mode, numVal))
+            list.add(CatalogEntry("CAT_${seq++}", title, symbol, cat, desc, token, mode, numericValue))
         }
 
         // 1. Function Analysis & Calculus
@@ -389,7 +389,7 @@ object CatalogDatabase {
             }
         }
         listOf(
-            "Fill Formula (Relative Shift)", "Fill Value (Constant)", "Absolute Ref ($A$1)", "Mixed Col Ref ($A1)",
+            "Fill Formula (Relative Shift)", "Fill Value (Constant)", "Absolute Ref (\$A\$1)", "Mixed Col Ref (\$A1)",
             "Mixed Row Ref (A$1)", "Cut Cell", "Copy Cell", "Paste Cell (Auto-Shift)",
             "Topological Recalculate", "Circular Reference Guard (#CIRC!)", "Save Spreadsheet to Room", "Load Saved Spreadsheet"
         ).forEach { op ->

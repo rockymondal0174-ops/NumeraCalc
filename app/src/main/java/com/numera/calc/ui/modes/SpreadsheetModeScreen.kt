@@ -106,7 +106,7 @@ fun SpreadsheetModeScreen(
             OutlinedTextField(
                 value = formulaBarText,
                 onValueChange = { formulaBarText = it },
-                placeholder = { Text("Value or =Sum(A1:A5) / =$A$1*2", fontSize = 11.sp) },
+                placeholder = { Text("Value or =Sum(A1:A5) / =\$A\$1*2", fontSize = 11.sp) },
                 singleLine = true,
                 modifier = Modifier.weight(1f),
                 textStyle = LocalTextStyle.current.copy(fontSize = 13.sp, fontFamily = FontFamily.Monospace, color = c.keyNumberText)
@@ -372,7 +372,7 @@ fun SpreadsheetModeScreen(
         ContextToolsBottomSheet(
             mode = CalcMode.SPREADSHEET,
             actions = listOf(
-                ContextToolAction("fill_f", "Fill Formula across Range", "Auto-shift relative refs while preserving $A$1", "FILL="),
+                ContextToolAction("fill_f", "Fill Formula across Range", "Auto-shift relative refs while preserving \$A\$1", "FILL="),
                 ContextToolAction("fill_v", "Fill Constant Value across Range", "Populate target cells with a fixed number", "FILL"),
                 ContextToolAction("recalc", "Force Full Topological Recalculate", "Rebuild DAG & detect circular refs", "CALC"),
                 ContextToolAction("save", "Save / Load Spreadsheets (Room)", "Persist sheets locally in SQLite", "ROOM"),
